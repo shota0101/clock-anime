@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>時計アニメーション</title>
+  <link rel="stylesheet" href="clock.css">
+</head>
+<body>
+
+<div id="alarm-overlay"></div>
+<div id="start-overlay">
+  <div class="start-overlay-content">
+    <div class="start-icon">▶</div>
+    <div class="start-label">タップして開始</div>
+  </div>
+</div>
+
+<div class="main">
+  <!-- Clock -->
+  <div class="clock-wrap">
+    <svg id="clock" viewBox="0 0 400 400" role="button" aria-label="時計 — タップで再生">
+      <defs>
+        <filter id="hand-shadow" x="-30%" y="-30%" width="160%" height="160%">
+          <feDropShadow dx="2" dy="3" stdDeviation="2.5" flood-color="#00000022"/>
+        </filter>
+      </defs>
+      <!-- Outer ring -->
+      <circle cx="200" cy="200" r="194" fill="#edf2f7" stroke="#cbd5e1" stroke-width="1.5"/>
+      <!-- Face -->
+      <circle cx="200" cy="200" r="182" fill="white" stroke="#334155" stroke-width="3.5"/>
+      <!-- Static face (ticks + numbers, built by JS) -->
+      <g id="clock-face"></g>
+      <!-- Dynamic hands (redrawn each frame) -->
+      <g id="clock-hands" filter="url(#hand-shadow)"></g>
+      <!-- Center cap (always on top of hands) -->
+      <circle cx="200" cy="200" r="9" fill="#1e293b"/>
+    </svg>
+    <div class="tap-hint-clock">タップで最初から再生</div>
+  </div>
+
+  <!-- Time panel -->
+  <div class="time-panel">
+    <div class="time-edit-wrap">
+      <div id="start-display" class="time-row start-row editable">start : --:--</div>
+      <input type="time" id="start-input" class="time-input start-input" aria-label="開始時刻">
+    </div>
+    <div class="time-arrow">↓</div>
+    <div id="now-display" class="time-row now-row">--:--</div>
+    <div class="time-arrow">↓</div>
+    <div class="time-edit-wrap">
+      <div id="end-display" class="time-row end-row editable">end : --:--</div>
+      <input type="time" id="end-input" class="time-input end-input" aria-label="終了時刻">
+    </div>
+    <div class="tap-hint">start / end をタップして時刻を変更</div>
+  </div>
+</div>
+
+<!-- Settings (collapsible) -->
+<details class="settings">
+  <summary>設定を変更</summary>
+  <div class="settings-body">
+    <div class="settings-field">
+      <label>速度（1分を何秒でアニメするか）</label>
+      <input type="number" id="form-speed" min="0.1" step="1" value="60">
+    </div>
+    <div class="settings-field">
+      <label>経過分数</label>
+      <input type="number" id="form-min" min="1" placeholder="未指定">
+    </div>
+    <button class="apply-btn" id="apply-btn">適用して再生</button>
+    <a href="index.html" class="back-link">← 設定画面へ</a>
+  </div>
+</details>
+
+<script src="clock.js"></script>
+</body>
+</html>

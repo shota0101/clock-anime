@@ -1,0 +1,247 @@
+:root {
+  --blue: #2563eb;
+  --red:  #dc2626;
+  --bg:   #f0f4f8;
+  --surface: #ffffff;
+  --border:  #e2e8f0;
+  --text:    #1e293b;
+  --muted:   #64748b;
+  --alarm-overlay-dim:    rgba(37,99,235,0.08);
+  --alarm-overlay-bright: rgba(37,99,235,0.22);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Main layout ─────────────────────── */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+  gap: 1.5rem;
+}
+@media (orientation: landscape) {
+  .main {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    padding: 1rem 2rem;
+  }
+}
+
+/* ── Clock SVG ───────────────────────── */
+#clock {
+  display: block;
+  width:  min(80vmin, 380px);
+  height: min(80vmin, 380px);
+  cursor: pointer;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  filter: drop-shadow(0 4px 18px rgba(0,0,0,0.13));
+}
+.clock-wrap {
+  position: relative;
+}
+.tap-hint-clock {
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-top: 0.4rem;
+}
+
+/* ── Time panel ──────────────────────── */
+.time-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+.time-row {
+  font-family: 'Courier New', 'SF Mono', monospace;
+  font-size: 1.1rem;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 0.65rem;
+  padding: 0.5rem 1.25rem;
+  white-space: nowrap;
+  min-width: 190px;
+  text-align: center;
+  transition: background 0.15s, border-color 0.15s;
+}
+.time-row.editable {
+  cursor: pointer;
+}
+.time-row.editable:hover { background: #f1f5f9; border-color: var(--muted); }
+.time-row.start-row { border-color: #fca5a5; color: var(--red); }
+.time-row.start-row:hover { background: #fff1f2; }
+.time-row.now-row {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: white;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+.time-row.end-row { border-color: #93c5fd; color: var(--blue); }
+.time-row.end-row:hover { background: #eff6ff; }
+.time-arrow { font-size: 1.2rem; color: var(--muted); line-height: 1; }
+.tap-hint {
+  font-size: 0.68rem;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 0.15rem;
+}
+/* ── Inline time editor ────────────────── */
+.time-edit-wrap {
+  min-width: 190px;
+}
+.time-input {
+  display: none;
+  font-family: 'Courier New', 'SF Mono', monospace;
+  font-size: 1.1rem;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 0.65rem;
+  padding: 0.5rem 1.25rem;
+  min-width: 190px;
+  width: 100%;
+  box-sizing: border-box;
+  color: var(--text);
+}
+.time-input.start-input { border-color: #fca5a5; color: var(--red); }
+.time-input.end-input   { border-color: #93c5fd; color: var(--blue); }
+.time-input:focus { outline: none; box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+.time-input.start-input:focus { box-shadow: 0 0 0 3px rgba(220,38,38,0.12); }
+/* ── Settings section ────────────────── */
+.settings {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 1rem 1.5rem 1.25rem;
+}
+.settings summary {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.settings summary::-webkit-details-marker { display: none; }
+.settings summary::before {
+  content: '▶';
+  font-size: 0.6rem;
+  transition: transform 0.2s;
+  display: inline-block;
+}
+.settings[open] summary::before { transform: rotate(90deg); }
+.settings-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.settings-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.settings-field label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.settings-field input {
+  padding: 0.45rem 0.625rem;
+  border: 1.5px solid var(--border);
+  border-radius: 0.5rem;
+  font-size: 0.95rem;
+  width: 6.5rem;
+  color: var(--text);
+  background: white;
+}
+.settings-field input:focus { outline: none; border-color: var(--blue); }
+.apply-btn {
+  padding: 0.5rem 1.25rem;
+  background: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.apply-btn:hover { background: #1d4ed8; }
+.back-link {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  align-self: center;
+}
+.back-link:hover { color: var(--text); }
+
+/* ── Number highlight transitions ───── */
+#clock-face text {
+  transition: font-size 0.12s ease, fill 0.12s ease;
+}
+
+/* ── Start overlay ──────────────────── */
+#start-overlay {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 100;
+}
+#start-overlay.hidden { display: none; }
+.start-overlay-content {
+  background: var(--surface);
+  border-radius: 1.25rem;
+  padding: 2rem 3rem;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  pointer-events: none;
+}
+.start-icon {
+  font-size: 2.5rem;
+  color: var(--blue);
+  margin-bottom: 0.5rem;
+}
+.start-label {
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+/* ── Alarm overlay ───────────────────── */
+#alarm-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--alarm-overlay-dim);
+  pointer-events: none;
+  animation: pulse-bg 0.5s ease-in-out 5;
+}
+@keyframes pulse-bg {
+  0%, 100% { background: var(--alarm-overlay-dim); }
+  50%       { background: var(--alarm-overlay-bright); }
+}

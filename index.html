@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>時計アニメーション設定</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<h1>⏰ 時計アニメーション</h1>
+
+<div class="card">
+  <!-- 開始時刻 -->
+  <div class="section-label">開始時刻</div>
+  <div class="field">
+    <label>時刻 <span class="badge">省略時は現在時刻</span></label>
+    <div class="time-row">
+      <input type="number" id="sh" min="0" max="23" placeholder="時">
+      <span class="colon">:</span>
+      <input type="number" id="sm" min="0" max="59" placeholder="分">
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- 終了時刻 -->
+  <div class="section-label">終了時刻</div>
+  <div class="field">
+    <label>時刻</label>
+    <div class="time-row">
+      <input type="number" id="eh" min="0" max="23" placeholder="時">
+      <span class="colon">:</span>
+      <input type="number" id="em" min="0" max="59" placeholder="分">
+    </div>
+    <div class="hint">省略時は「経過分数」を使用。どちらも省略した場合は開始から 40 分後</div>
+  </div>
+  <div class="field">
+    <label>経過分数 <span class="badge">終了時刻より優先</span></label>
+    <input type="number" id="min" class="full-input" min="1" placeholder="例：45（開始時刻からの分数）">
+  </div>
+
+  <hr>
+
+  <!-- アニメーション設定 -->
+  <div class="section-label">アニメーション設定</div>
+  <div class="field">
+    <label>速度（時計 1 分を何秒でアニメするか）</label>
+    <input type="number" id="speed" class="full-input" min="0.1" step="1" value="60">
+    <div class="hint">60 = リアルタイム ／ 1 = 1秒で1分進む（60倍速）</div>
+  </div>
+
+  <button class="submit" id="launch-btn">アニメーションを開始 →</button>
+</div>
+
+<script src="index.js"></script>
+</body>
+</html>
